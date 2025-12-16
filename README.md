@@ -85,7 +85,7 @@ Pentru a demonstra persistența, s-a executat următorul test esențial:
 După conectarea la instanță, s-au rulat următoarele comenzi:
 
 1.  **Verificare Dispozitive:** Comanda `lsblk` a confirmat prezența noului dispozitiv EBS (ex: `nvme1n1`).
-    ![Validare output](docs/Imagine2.jpg)
+    ![Validare output](docs/Imagine2.png)
 2.  **Instalare Dependențe:**
     ```bash
     sudo dnf update -y
@@ -96,7 +96,9 @@ După conectarea la instanță, s-au rulat următoarele comenzi:
     sudo systemctl enable mariadb
     sudo systemctl start mariadb
     sudo systemctl status mariadb
-    ![Validare output](docs/Imagine3.jpg)
+    ```
+    ![Validare output](docs/Imagine3.png)
+    ```bash
     sudo mysql -e "CREATE DATABASE IF NOT EXISTS appdb;"
     sudo mysql -e "CREATE USER IF NOT EXISTS 'appuser'@'localhost' IDENTIFIED BY 'challenge_pass';"
     sudo mysql -e "GRANT ALL PRIVILEGES ON appdb.* TO 'appuser'@'localhost';"
@@ -112,11 +114,12 @@ După conectarea la instanță, s-au rulat următoarele comenzi:
     sudo cp -rp /var/lib/mysql/* /mnt/mysql_data/
     sudo chown -R mysql:mysql /mnt/mysql_data
     lsblk
-    ![Validare output](docs/Imagine7.jpg)
     ```
 
+    ![Validare output](docs/Imagine7.png)
+
 5.  **Modificare Datadir:** S-a editat fișierul `/etc/my.cnf.d/mariadb-server.cnf` și s-a înlocuit calea `datadir`.
-    ![Modificare fisier configurare MariaDB](docs/Imagine6.jpg)
+    ![Modificare fisier configurare MariaDB](docs/Imagine6.png)
     ```ini
     [mysqld]
     datadir=/mnt/mysql_data
@@ -141,4 +144,4 @@ După conectarea la instanță, s-au rulat următoarele comenzi:
 3.  **Dovada Persistenței:** Toate mesajele sunt stocate pe EBS, asigurând că DB rulează pe un volum de stocare dedicat.
 
 **Rezultat Final:** Web App Live cu baza de date rulând pe un volum EBS dedicat.
-![Rezultat final](docs/Imagine11.jpg)
+![Rezultat final](docs/Imagine11.png)
